@@ -1,31 +1,10 @@
 <?php
 
 include_once 'ksher_pay_sdk.php';
-$appid='mchไอดีร้าน';
-$privatekey=<<<EOD
------BEGIN RSA PRIVATE KEY-----
-MIICYAIBAAKBgQCTeo9KFrjfotyp+Tzis13n4s/rDbkpo5LvOKH4gJlhft6Jk9Ty
-GRqtvml78kpvGShkG0ofQBr72F6yPubh78vwhgF+ggebSa49WoIBH5Pfrl+HZQlX
-oAv9FWAlLao9OgE9qTUhs1FKSIRUEya47+ZCAvmytp8UKpAodIFV1xmi4wIDAQAB
-AoGBAI1z0Tnjv2Co6fOR3gcmuRwv3PL7z6yTetw+OoSKfBMaR8I3a9jloUQiTTSX
-+TLEM4yI7Dg7GWaTaoiWcbQ1gStGaJJntCuqAZdWfgBd1ic5n3BDGUVezUI9CMAc
-rMsFCYkuZnLimY40eXzaSqtlgDRVBo7ncMps+cv+y3AY7kyhAkUA2+utfVPR2XhN
-qT3GreFLMxDkIls2UArEyVcJdt1X4RhJWSY9Adx5NXM1fUObRdP86E14Ruue7ELr
-MoLNHd862tWuO5MCPQCrrG/RFykCxyagkZ9jrMWWQzoMcet4rW2K6+W2E4nILA5G
-PgaX9vLAPwJ0hakmeZ5AHCnQy25Md7i1rXECRBES2wU/3KrljCH3idU2CICObye7
-rRvJuj1nZHS1+nyfRhKFxXa/hyl/KEfxV7y0GI5wdUYMROpSx6/EN+h5zDfxHvXB
-Ajw5kDViH+jxdIOgPZP7YRhTvTD+sUgqi8R6W4UH219MznDu3qdpVzWofrg9CABi
-1U7Z4lenGj9expoZ2RECRC3Q8lj6SAWzmAEvUPOcp4zwPMD36vPKRWu1fHVijbpc
-69XFNtZ9rKO7cAOt1fvAv3dadAzlr8DaicDdCx+pXGo4GsfE
------END RSA PRIVATE KEY-----
-
-EOD;
-$in = file_get_contents("php://input");
-$j= json_decode($in, true);
-print_r($j);
-print_r($in);
+include_once 'config.php';
+$config = ksher_config();
 $time = date("Y-m-d H:i:s", time());
-$class = new KsherPay($appid, $privatekey);
+$class = new KsherPay($config['appid'], $config['privatekey']);
 
 //1.การรับข้อมูลพารามิเตอร์ (Receive Parameters)
 $input = file_get_contents("php://input");

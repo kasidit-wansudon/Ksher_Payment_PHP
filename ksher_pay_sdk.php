@@ -49,7 +49,6 @@ EOD;
         $message = self::paramData($data);
         $private_key = openssl_get_privatekey($this->privatekey);
         openssl_sign($message, $encoded_sign, $private_key, OPENSSL_ALGO_MD5);
-        openssl_free_key($private_key);
         $encoded_sign = bin2hex($encoded_sign);
         return $encoded_sign;
     }
@@ -62,7 +61,6 @@ EOD;
         $message = self::paramData($data);
         $res = openssl_get_publickey($this->pubkey);
         $result = openssl_verify($message, $sign, $res, OPENSSL_ALGO_MD5);
-        openssl_free_key($res);
         return $result;
     }
     /**
@@ -93,8 +91,6 @@ EOD;
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $queryData);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, FALSE);
             curl_setopt($ch, CURLOPT_HTTPHEADER, array(
                 'Content-Type: application/x-www-form-urlencoded'
             ));
@@ -104,7 +100,7 @@ EOD;
             if ($output !== false) {
                 $response_array = json_decode($output, true);
                 if ($response_array['code'] == 0) {
-                    if (!$this->verify_ksher_sign($response_array['data'], $response_array['sign'])) {
+                    if ($this->verify_ksher_sign($response_array['data'], $response_array['sign']) !== 1) {
                         $temp = array(
                             "code" => 0,
                             "data" => array(
@@ -123,7 +119,6 @@ EOD;
                     }
                 }
             }
-            curl_close($ch);
             return $output;
         } catch (Exception $e) {
             echo 'curl error';
